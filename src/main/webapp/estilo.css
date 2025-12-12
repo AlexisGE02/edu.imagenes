@@ -1,23 +1,147 @@
 @charset "UTF-8";
 
-body{
-	
-	background-color: rgb(130,130,145);
-	
-	
+/* Reset básico para empezar limpio */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-#titulo{
-	font-size: 10rem;
+/* Variables de color estilo Xiaomi */
+:root {
+    --bg-color: #f8f9fa; /* Gris muy claro, casi blanco */
+    --text-primary: #212121; /* Negro suave */
+    --text-secondary: #757575; /* Gris para subtítulos */
+    --accent-color: #ff6700; /* Naranja Xiaomi (para detalles sutiles si se necesitan) */
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.08); /* Sombra suave y realista */
 }
-#img1{
-	filter: drop-shadow(20px 20px 20px  purple);
-}
-#img2 {
-	
-	filter: grayscale(1);
 
+body {
+    font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Hace que las fuentes se vean más nítidas en Mac */
 }
-#img3{
-	filter: drop-shadow(20px 20px 20px green);
+
+/* Contenedor principal para centrar el contenido */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Encabezado --- */
+.main-header {
+    text-align: center;
+    padding: 80px 20px 40px; /* Mucho espacio en blanco arriba */
+}
+
+#titulo {
+    /* Reducido drásticamente de 10rem a algo elegante */
+    font-size: 3.5rem; 
+    font-weight: 300; /* Letra fina y elegante */
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* --- Galería de Productos (Grid) --- */
+.product-gallery {
+    display: grid;
+    /* Crea columnas automáticas. En pantallas grandes 3, en móviles 1 */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px; /* Espacio entre los teléfonos */
+    margin-bottom: 100px;
+    padding: 20px;
+    align-items: end; /* Alinea los teléfonos en la base si tienen alturas ligeramente distintas */
+}
+
+/* Tarjeta individual de cada producto */
+.product-card {
+    text-align: center;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 20px;
+    transition: all 0.3s ease; /* Transición suave para el hover */
+    /* Sombra inicial muy sutil */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+/* Efecto Hover Premium */
+.product-card:hover {
+    transform: translateY(-10px); /* Levanta el teléfono ligeramente */
+    box-shadow: var(--card-shadow); /* Aplica la sombra más pronunciada */
+}
+
+/* Estilos de las imágenes */
+.product-card img {
+    width: 100%; /* Ocupa el ancho de su tarjeta */
+    height: auto;
+    max-width: 400px; /* Evita que se hagan gigantes en pantallas ultra anchas */
+    display: block;
+    margin: 0 auto 20px; /* Centrado y margen inferior */
+    /* Eliminamos los filtros agresivos originales (drop-shadow de color y grayscale) */
+    filter: none; 
+}
+
+.color-label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* --- Sección de Video Responsivo --- */
+.video-section {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.video-section h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+/* Truco para mantener el aspecto 16:9 del video en cualquier pantalla */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* Proporción 16:9 (9 / 16 * 100) */
+    height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Footer simple --- */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* --- Ajustes para móviles pequeños --- */
+@media (max-width: 768px) {
+    #titulo {
+        font-size: 2.5rem;
+    }
+    .product-gallery {
+        gap: 20px;
+    }
 }
