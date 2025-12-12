@@ -1,0 +1,23 @@
+@charset "UTF-8";
+
+body{
+	
+	background-color: rgb(130,130,145);
+	
+	
+}
+
+#titulo{
+	font-size: 10rem;
+}
+#img1{
+	filter: drop-shadow(20px 20px 20px  purple);
+}
+#img2 {
+	
+	filter: grayscale(1);
+
+}
+#img3{
+	filter: drop-shadow(20px 20px 20px green);
+}
